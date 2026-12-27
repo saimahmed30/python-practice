@@ -189,3 +189,90 @@ Dictionary vs Object:
 - Dictionary: machine["name"], sirf data, kaam alag se likhna padta hai
 - Object: machine.name, data aur kaam (methods) ek saath
 - Isiliye bade project me OOP use hota hai, code saaf rehta hai
+
+### 1.8 File Handling
+Problem: program band hote hi saara data gayab ho jata hai.
+Solution: data file me save karo, program dobara khule to
+file se padh lo. Jaise diary me likhna, yaad rehta hai.
+
+File me likhna (write):
+
+    with open("data.txt", "w") as file:
+        file.write("Motor-1 garam hai")
+
+File se padhna (read):
+
+    with open("data.txt", "r") as file:
+        content = file.read()
+        print(content)
+
+Har hissa samjho:
+- open("data.txt", "w"): file kholo. "w" matlab write mode,
+  "r" matlab read mode, "a" matlab append (end me jodo)
+- with: kaam khatam hote hi file apne aap band ho jati hai.
+  Hamesha with use karo, file band karna bhoolne ki tension nahi
+- as file: khuli hui file ko file naam diya
+- Dhyaan: "w" mode purana data mita kar naya likhta hai.
+  Purana bachana hai to "a" use karo
+
+### 1.9 JSON
+JSON matlab data ko text ki shakal me likhne ka tareeka,
+jo insaan bhi padh sakta hai aur program bhi.
+Dictionary jaisa hi dikhta hai. Aage FastAPI me bhi
+yahi JSON chalega, isiliye ye bahut important hai.
+
+Python dictionary ko JSON file me save karna:
+
+    import json
+
+    machines = {
+        1: {"name": "Motor-1", "temperature": 72.5}
+    }
+
+    with open("machines.json", "w") as file:
+        json.dump(machines, file)
+
+JSON file se wapas dictionary me padhna:
+
+    with open("machines.json", "r") as file:
+        machines = json.load(file)
+
+- import json: Python ki ready-made library bulana
+- json.dump(data, file): dictionary ko file me likho
+- json.load(file): file se padhkar dictionary banao
+- Ek chhoti baat: JSON me key hamesha text hoti hai.
+  Id 1 save hoga, lekin wapas padhne par "1" ban jayega.
+  Ye baat aage dhyaan rakhni hai
+
+### 1.10 Exception Handling
+Exception matlab program chalte-chalte aane wali galti,
+jisse program ruk jata hai. Jaise file hi nahi hai aur
+hum use padhne jayen, ya user number ki jagah text likh de.
+
+try / except matlab: koshish karo, galti aaye to program
+roko mat, sambhal lo.
+
+    try:
+        temp = float(input("Temperature likho: "))
+        print("Temperature hai", temp)
+    except ValueError:
+        print("Galti: number likho, text nahi")
+
+- try: risky code yahan likho
+- except: galti aaye to ye chalega, program nahi rukega
+- ValueError: galat type ki value, jaise "abc" ko number banana
+- FileNotFoundError: file mili hi nahi
+- KeyError: dictionary me wo key hai hi nahi
+
+File padhne ka safe tareeka, pehli baar file nahi hogi:
+
+    try:
+        with open("machines.json", "r") as file:
+            machines = json.load(file)
+    except FileNotFoundError:
+        machines = {}
+        print("File nahi mili, khaali se shuru karte hain")
+
+Ye pattern hum asal code me use karenge.
+Pehli baar file nahi hai, to khaali dictionary se shuru.
+Baad me file hai, to purana data wapas aa jayega.
