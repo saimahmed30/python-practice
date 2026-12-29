@@ -1,4 +1,4 @@
-# Saksham Roadmap Notes
+# Roadmap Notes
 
 ## Chapter 1: Python
 
@@ -276,3 +276,45 @@ File padhne ka safe tareeka, pehli baar file nahi hogi:
 Ye pattern hum asal code me use karenge.
 Pehli baar file nahi hai, to khaali dictionary se shuru.
 Baad me file hai, to purana data wapas aa jayega.
+
+## Chapter 3: Git and GitHub
+
+Git tracks changes in my code, like save points in a game.
+GitHub is the online place where I store a copy of my code.
+
+Main commands:
+- git status: check what has changed
+- git add .: mark all changed files for saving
+- git commit -m "message": save a snapshot with a message
+- git push: upload my commits to GitHub
+- git pull: download new changes from GitHub
+- git log: see history of commits
+- git diff: see exactly what changed in a file
+- git clone <url>: download a full copy of a repo
+
+Normal workflow:
+1. Write code
+2. git add .
+3. git commit -m "what I did"
+4. git push
+
+Clone vs pull:
+- clone: first time only, makes a new copy of the repo
+- pull: after that, updates my existing copy
+
+## Chapter 4: REST APIs and FastAPI
+
+API means my program can talk to other programs.
+Example: an app asks the server for the machines list,
+and the server replies in JSON.
+
+- FastAPI: used to build the API
+- Uvicorn: the server that runs the API
+- venv: a separate box for this project's libraries
+
+Setup commands:
+    python3 -m venv venv
+    source venv/bin/activate
+    pip install fastapi uvicorn
+
+After activating, the prompt shows (venv).
