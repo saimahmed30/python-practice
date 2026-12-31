@@ -8,5 +8,10 @@
         "id": 2,
         "name": "Pump",
         "temp": 80
+    },
+    "3": {
+        "name": "Fan",
+        "temp": 65,
+        "id": 3
     }
 }
