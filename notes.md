@@ -318,3 +318,46 @@ Setup commands:
     pip install fastapi uvicorn
 
 After activating, the prompt shows (venv).
+
+## FastAPI CRUD - Machines API
+
+### Venv rule
+- Install = only once: `pip install fastapi uvicorn`
+- Activate = every new terminal:
+  cd ~/python-practice
+  source venv/bin/activate
+- (venv) showing = inside venv. No (venv) = uvicorn not found error.
+- Run server: `uvicorn main:app --reload`
+- Uvicorn terminal is busy. Use a new terminal for Git commands.
+
+### CRUD operations
+- GET /machines = read all machines
+- GET /machines/{id} = read one machine
+- POST /machines = add new machine (body: {"name": "Fan", "temp": 60})
+- PATCH /machines/{id} = update only sent fields (body: {"temp": 65})
+- DELETE /machines/{id} = remove machine
+- Test POST/PATCH/DELETE from http://127.0.0.1:8000/docs (Try it out -> Execute)
+- Browser address bar only sends GET.
+
+### Important code ideas
+- load_machines() = helper function, opens machines.json and returns dict
+- JSON keys are always text: key is "1", not 1. So use str(machine_id)
+- list(machines.values()) = only machine data, without keys
+- machines.get(key) = returns None if not found, no crash
+- machines.pop(key, None) = removes and returns value, None if not found
+- machine.update(updates) = merge updates, other fields stay same
+- open file "w" mode = erase old, write new full data
+- json.dump(data, file, indent=4) = save dict as readable JSON
+
+### Git
+- .gitignore contains: venv/ and __pycache__/ (never push these)
+- Untracked = new file, Git not saving yet
+- Modified = old file changed after last commit
+- git add main.py machines.json  (check spelling! machine != machines)
+- git commit -m "message"
+- git push
+
+### requirements.txt
+- pip freeze > requirements.txt  (list installed packages with versions)
+- pip install -r requirements.txt  (install all on new laptop)
+- Dependencies = packages that my packages need (pydantic, starlette)
